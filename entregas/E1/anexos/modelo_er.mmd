@@ -1,0 +1,45 @@
+erDiagram
+    USUARIOS ||--o{ DISPOSITIVOS : vincula
+    USUARIOS ||--o{ COMIDAS_REGISTRADAS : registra
+    USUARIOS ||--o{ RESENAS : publica
+    RECETAS ||--o{ COMIDAS_REGISTRADAS : preparada_en
+    RECETAS ||--o{ RESENAS : evaluada_en
+
+    USUARIOS {
+        int usuario_id PK
+        string nombre
+        string email
+        string zona_horaria
+    }
+    DISPOSITIVOS {
+        string dispositivo_id PK
+        int usuario_id FK
+        string modelo
+        timestamp fecha_vinculacion
+        boolean activo
+    }
+    RECETAS {
+        int receta_id PK
+        string nombre
+        int autor_id
+        int tiempo_total_min
+        float calorias
+        float proteinas
+        float calificacion_promedio
+        int cantidad_resenas
+    }
+    COMIDAS_REGISTRADAS {
+        string comida_id PK
+        int usuario_id FK
+        int receta_id FK
+        timestamp fecha_hora
+        int porciones
+    }
+    RESENAS {
+        int resena_id PK
+        int receta_id FK
+        int usuario_id FK
+        int calificacion
+        string texto_resena
+        timestamp fecha_envio
+    }

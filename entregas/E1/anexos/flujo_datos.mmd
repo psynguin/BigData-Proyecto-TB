@@ -1,0 +1,17 @@
+flowchart LR
+    F1[Relojes Wearables] -->|Sync asincrono| R1[Buffer Ingesta]
+    F2[App Movil / Web] -->|Transacciones| R2[API Gateway]
+    F3[Catalogo Food.com] -->|Batch mensual| R2
+
+    R1 -->|Schema-on-read| A2[(Data Lake S3)]
+    R2 -->|Escritura ACID| A1[(PostgreSQL OLTP)]
+
+    A1 -.->|Sync diario| A2
+    A2 -->|Limpieza| P1[DuckDB / Spark]
+    P1 -->|Parquet Columnar| A3[(Delta Lake Gold)]
+
+    A3 --> C2[Inferencia ML]
+    A3 --> C3[Dashboards OLAP]
+    R1 -.->|Stream updates| C1[Serving Redis]
+    A3 -.->|Precalculo| C1
+    C1 --> C4[Feed App Movil]
