@@ -27,10 +27,14 @@ datos/
 
 ---
 
-## 2. Selección de Muestra para Desarrollo Local (E2)
+## 2. Muestra usada en E2
 
-Para las pruebas locales en DuckDB o Pandas durante la Entrega 2, se recomienda trabajar con una muestra acotada:
-* Un subconjunto de usuarios activos (por ejemplo, los primeros 50 `AuthorId`).
-* Las primeras dos semanas de telemetría de mediciones (`2007-12-16` a `2007-12-31`).
+El notebook usa la cohorte de 300 usuarios con reloj. Selecciona los eventos del 27 de diciembre de 2007 al 9 de enero de 2008, ambos inclusive en UTC. Lee el día anterior para completar las primeras ventanas de 24 horas y las carpetas de recepción de telemetría hasta el 16 de enero inclusive para recuperar mediciones tardías. Usa el catálogo completo y filtra las reseñas por usuario y fecha de envío.
 
-Esto permite validar el pipeline de limpieza y control de calidad en pocos segundos antes de correr el procesamiento sobre el histórico completo.
+La primera opción del notebook es buscar `foodcom/` y `wearable/` dentro de `datos/` en la raíz del proyecto. También busca una carpeta `datos_proyecto_INF3862/` en la raíz o en un directorio padre. Si usas otra ubicación, define `INF3862_DATOS` con la ruta a la carpeta que contiene ambas fuentes. Por ejemplo:
+
+```powershell
+$env:INF3862_DATOS = (Resolve-Path 'C:\ruta\datos_proyecto_INF3862').Path
+```
+
+Cada ejecución registra las rutas y tamaños de los archivos de entrada en el manifiesto del lote bajo `entregas/E2/resultados/`.

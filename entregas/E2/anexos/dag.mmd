@@ -1,0 +1,12 @@
+flowchart LR
+    A["Inventario Bronze · lote por hora de recepción"] --> B["Tipar, deduplicar y contar reglas"]
+    B --> C["Escribir Silver por mes UTC del evento"]
+    C --> D["Construir dimensiones y hechos Gold"]
+    C --> E["Q6 · agregar Silver hasta el corte local"]
+    D --> E
+    D --> F["Q4 y Q5 · consultar Gold"]
+    E --> G["Validar claves, conteos y consultas"]
+    F --> G
+    G --> H["Publicar snapshot validado"]
+    H -.-> I["En operación · confirmar checkpoint de recepción"]
+
