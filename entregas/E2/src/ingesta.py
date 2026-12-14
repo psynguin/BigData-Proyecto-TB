@@ -13,6 +13,7 @@ INICIO = date(2007, 12, 27)
 FIN = date(2008, 1, 10)
 PREVIO = INICIO - timedelta(days=1)
 LIMITE_RECEPCION = FIN + timedelta(days=7)
+VENTANA_COMIDA_DUPLICADA = timedelta(seconds=20)
 A = f"TIMESTAMP '{INICIO}'"
 B = f"TIMESTAMP '{FIN}'"
 P = f"TIMESTAMP '{PREVIO}'"
@@ -43,6 +44,21 @@ def localizar_datos():
         (ruta for ruta in candidatos if (ruta / "foodcom").is_dir() and (ruta / "wearable").is_dir()),
         datos_proyecto,
     )
+
+
+def comidas_repetidas_por_contenido(filas):
+    # Las filas llegan ordenadas por contenido, hora e identificador.
+    repetidas = []
+    contenido_anterior = None
+    hora_conservada = None
+    for comida_id, usuario, receta, porciones, hora in filas:
+        contenido = (usuario, receta, porciones)
+        if contenido == contenido_anterior and hora - hora_conservada <= VENTANA_COMIDA_DUPLICADA:
+            repetidas.append(comida_id)
+            continue
+        contenido_anterior = contenido
+        hora_conservada = hora
+    return repetidas
 
 
 class Ejecucion:
@@ -257,8 +273,8 @@ class Ejecucion:
         duplicados = candidatos.pop("candidato", 0) - limpias
         self.metricas["calidad"][nombre] = {**candidatos, "duplicado descartado": duplicados, "conservar": limpias}
 
-    def limpiar_eventos(self):
-        self.db.execute(f"""
+    def limpiar_comidas(self):
+        self.db.execute("""
             CREATE TEMP TABLE comidas_evaluados AS
             WITH tipado AS (
                 SELECT nullif(trim(comida_id), '') AS comida_id, try_cast(AuthorId AS BIGINT) AS usuario_id,
@@ -274,12 +290,56 @@ class Ejecucion:
                 WHEN c.usuario_id IS NULL THEN 'usuario sin reloj en maestro'
                 WHEN porciones IS NULL OR porciones <= 0 THEN 'porciones inválidas'
                 ELSE 'candidato' END AS estado
-            FROM tipado t LEFT JOIN recetas r USING (receta_id) LEFT JOIN cohorte c USING (usuario_id)
-            WHERE comida_utc IS NULL OR comida_utc IS NOT NULL AND NOT isfinite(comida_utc)
-               OR (comida_utc >= {A} AND comida_utc < {B})
+            FROM tipado t LEFT JOIN recetas r USING (receta_id) LEFT JOIN cohorte c USING (usuario_id);
+
+            CREATE TEMP TABLE comidas_por_id AS
+            SELECT comida_id, usuario_id, receta_id, comida_utc, porciones
+            FROM comidas_evaluados
+            WHERE estado = 'candidato'
+            QUALIFY row_number() OVER (
+                PARTITION BY comida_id ORDER BY comida_utc, usuario_id, receta_id, porciones
+            ) = 1;
         """)
-        self.guardar_evento("comidas", "comida_id, usuario_id, receta_id, comida_utc, porciones",
-                           "comida_id", "comida_utc", "usuario_id, receta_id, porciones")
+        filas = self.filas("""
+            SELECT comida_id, usuario_id, receta_id, porciones, comida_utc
+            FROM comidas_por_id
+            ORDER BY usuario_id, receta_id, porciones, comida_utc, comida_id
+        """)
+        repetidas = comidas_repetidas_por_contenido(filas)
+        self.db.execute(
+            "CREATE TEMP TABLE comidas_repetidas AS SELECT unnest(?::VARCHAR[]) AS comida_id",
+            [repetidas],
+        )
+
+        ventana = f"(comida_utc >= {A} AND comida_utc < {B})"
+        causas = dict(self.filas(f"""
+            SELECT estado, count(*) FROM comidas_evaluados
+            WHERE comida_utc IS NULL OR NOT isfinite(comida_utc) OR {ventana}
+            GROUP BY estado ORDER BY estado
+        """))
+        candidatas = causas.pop("candidato", 0)
+        unicas_por_id = self.valor(f"SELECT count(*) FROM comidas_por_id WHERE {ventana}")
+        self.guardar("comidas", f"""
+            SELECT comida_id, usuario_id, receta_id, comida_utc, porciones, {PARTICION.format("comida_utc")}
+            FROM comidas_por_id ANTI JOIN comidas_repetidas USING (comida_id)
+            WHERE {ventana}
+        """, particion=True)
+        limpias = self.metricas["tablas"]["comidas"]["filas"]
+        duplicados_contenido = unicas_por_id - limpias
+        self.metricas["calidad"]["comidas"] = {
+            **causas,
+            "duplicado descartado": candidatas - unicas_por_id,
+            "duplicado por contenido descartado": duplicados_contenido,
+            "conservar": limpias,
+        }
+        self.metricas["deduplicacion_comidas"] = {
+            "ventana_segundos": int(VENTANA_COMIDA_DUPLICADA.total_seconds()),
+            "duplicados_en_archivo": len(repetidas),
+            "duplicados_en_muestra": duplicados_contenido,
+        }
+
+    def limpiar_eventos(self):
+        self.limpiar_comidas()
         self.db.execute(f"""
             CREATE TEMP TABLE resenas_evaluados AS
             SELECT ReviewId AS resena_id, CAST(AuthorId AS BIGINT) AS usuario_id,
