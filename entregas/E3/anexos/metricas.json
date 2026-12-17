@@ -1,0 +1,1008 @@
+{
+  "muestra": {
+    "inicio_utc": "2007-12-27",
+    "fin_exclusivo_utc": "2008-01-10",
+    "calentamiento_utc": "2007-12-26",
+    "fin_recepcion_exclusivo_utc": "2008-01-17",
+    "archivos_mediciones": 528,
+    "bytes_mediciones_gz": 41448359,
+    "dias_recepcion": 22,
+    "usuarios_foodcom": 271907,
+    "usuarios_wearable": 300
+  },
+  "motor": "1.5.6",
+  "hilos": 8,
+  "calidad": {
+    "dispositivos": {
+      "conservar": 315
+    },
+    "mediciones": {
+      "fuera de ventana de medición": 1877397,
+      "duplicado descartado": 80043,
+      "conservar": 3623711
+    },
+    "comidas": {
+      "receta sin catálogo": 8,
+      "duplicado descartado": 0,
+      "duplicado por contenido descartado": 23,
+      "conservar": 5084
+    },
+    "resenas": {
+      "duplicado descartado": 0,
+      "conservar": 636
+    },
+    "sesiones": {
+      "duplicado descartado": 17,
+      "conservar": 1153
+    }
+  },
+  "tiempos_s": {
+    "bronze": 0.1119,
+    "silver_catalogo": 0.2968,
+    "silver_mediciones": 2.162,
+    "silver_eventos": 0.2532,
+    "silver": 2.712,
+    "gold": 0.2121,
+    "Q4": 0.0104,
+    "Q5": 0.0054,
+    "Q6": 0.0211,
+    "benchmark": 0.1979,
+    "e3_tabla_gold": 0.1903,
+    "e3_modelo": 1.4453
+  },
+  "tablas": {
+    "recetas": {
+      "filas": 522517,
+      "bytes": 5679966,
+      "archivos": 1
+    },
+    "dispositivos": {
+      "filas": 315,
+      "bytes": 5205,
+      "archivos": 1
+    },
+    "mediciones": {
+      "filas": 3623711,
+      "bytes": 15731078,
+      "archivos": 2
+    },
+    "comidas": {
+      "filas": 5084,
+      "bytes": 65484,
+      "archivos": 2
+    },
+    "resenas": {
+      "filas": 636,
+      "bytes": 10468,
+      "archivos": 2
+    },
+    "sesiones": {
+      "filas": 1153,
+      "bytes": 29071,
+      "archivos": 2
+    },
+    "dim_usuario": {
+      "filas": 300,
+      "bytes": 3543,
+      "archivos": 1
+    },
+    "dim_receta": {
+      "filas": 522517,
+      "bytes": 5569653,
+      "archivos": 1
+    },
+    "dim_dispositivo": {
+      "filas": 315,
+      "bytes": 5511,
+      "archivos": 1
+    },
+    "dim_fecha": {
+      "filas": 14,
+      "bytes": 1403,
+      "archivos": 1
+    },
+    "segmentos_usuario": {
+      "filas": 300,
+      "bytes": 2757,
+      "archivos": 1
+    },
+    "hechos_evaluacion_consumo": {
+      "filas": 5233,
+      "bytes": 187639,
+      "archivos": 2
+    },
+    "modelamiento_calificaciones": {
+      "filas": 514,
+      "bytes": 50182,
+      "archivos": 1
+    },
+    "predicciones_evaluacion": {
+      "filas": 228,
+      "bytes": 9388,
+      "archivos": 1
+    }
+  },
+  "mediciones": {
+    "pulso_nulo_origen": 83953,
+    "pulso_anulado_por_rango": 4,
+    "tardias_mas_de_1h": 2133859,
+    "demora_max_horas": 107.68,
+    "tardias_48h_o_mas": 10107
+  },
+  "deduplicacion_comidas": {
+    "ventana_segundos": 20,
+    "duplicados_en_archivo": 110,
+    "duplicados_en_muestra": 23
+  },
+  "rating_cero_conservado_sin_etiqueta": 6,
+  "hechos": {
+    "preparaciones": 4637,
+    "resenas": 596,
+    "calificaciones": 591,
+    "sin_telemetria_previa": 318,
+    "usuarios": 285,
+    "sin_vinculo_activo": 487
+  },
+  "calibracion_q4": {
+    "mes_calibracion": "2007-12",
+    "eventos_calibracion": 1664,
+    "p33_kcal": 1194.853333,
+    "p67_kcal": 1619.83,
+    "grupos_por_tramo": {
+      "Bajo": 12,
+      "Medio": 11,
+      "Alto": 11
+    }
+  },
+  "consultas": {
+    "Q4": [
+      {
+        "categoria": "Beverages",
+        "desgaste": "Medio",
+        "calificacion_media": 4.3,
+        "minutos_receta_prom": 11.33,
+        "preparaciones": 20,
+        "calificaciones": 10,
+        "eventos": 30
+      },
+      {
+        "categoria": "Breads",
+        "desgaste": "Alto",
+        "calificacion_media": 4.75,
+        "minutos_receta_prom": 57.91,
+        "preparaciones": 28,
+        "calificaciones": 4,
+        "eventos": 32
+      },
+      {
+        "categoria": "Breads",
+        "desgaste": "Medio",
+        "calificacion_media": 4.75,
+        "minutos_receta_prom": 41.74,
+        "preparaciones": 27,
+        "calificaciones": 4,
+        "eventos": 31
+      },
+      {
+        "categoria": "Breads",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.429,
+        "minutos_receta_prom": 54.32,
+        "preparaciones": 27,
+        "calificaciones": 7,
+        "eventos": 34
+      },
+      {
+        "categoria": "Breakfast",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.8,
+        "minutos_receta_prom": 49.43,
+        "preparaciones": 44,
+        "calificaciones": 5,
+        "eventos": 49
+      },
+      {
+        "categoria": "Breakfast",
+        "desgaste": "Medio",
+        "calificacion_media": 4.6,
+        "minutos_receta_prom": 34.42,
+        "preparaciones": 39,
+        "calificaciones": 10,
+        "eventos": 50
+      },
+      {
+        "categoria": "Breakfast",
+        "desgaste": "Alto",
+        "calificacion_media": 4.5,
+        "minutos_receta_prom": 43.62,
+        "preparaciones": 35,
+        "calificaciones": 4,
+        "eventos": 39
+      },
+      {
+        "categoria": "Chicken",
+        "desgaste": "Alto",
+        "calificacion_media": 5.0,
+        "minutos_receta_prom": 111.05,
+        "preparaciones": 37,
+        "calificaciones": 3,
+        "eventos": 40
+      },
+      {
+        "categoria": "Chicken",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.667,
+        "minutos_receta_prom": 72.3,
+        "preparaciones": 27,
+        "calificaciones": 3,
+        "eventos": 30
+      },
+      {
+        "categoria": "Chicken",
+        "desgaste": "Medio",
+        "calificacion_media": 4.0,
+        "minutos_receta_prom": 83.2,
+        "preparaciones": 25,
+        "calificaciones": 5,
+        "eventos": 30
+      },
+      {
+        "categoria": "Chicken Breast",
+        "desgaste": "Alto",
+        "calificacion_media": 4.667,
+        "minutos_receta_prom": 65.42,
+        "preparaciones": 33,
+        "calificaciones": 3,
+        "eventos": 36
+      },
+      {
+        "categoria": "Chicken Breast",
+        "desgaste": "Medio",
+        "calificacion_media": 4.5,
+        "minutos_receta_prom": 126.16,
+        "preparaciones": 39,
+        "calificaciones": 6,
+        "eventos": 45
+      },
+      {
+        "categoria": "Chicken Breast",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.444,
+        "minutos_receta_prom": 76.71,
+        "preparaciones": 25,
+        "calificaciones": 9,
+        "eventos": 34
+      },
+      {
+        "categoria": "Dessert",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.706,
+        "minutos_receta_prom": 86.64,
+        "preparaciones": 95,
+        "calificaciones": 17,
+        "eventos": 113
+      },
+      {
+        "categoria": "Dessert",
+        "desgaste": "Medio",
+        "calificacion_media": 4.5,
+        "minutos_receta_prom": 56.71,
+        "preparaciones": 92,
+        "calificaciones": 10,
+        "eventos": 102
+      },
+      {
+        "categoria": "Dessert",
+        "desgaste": "Alto",
+        "calificacion_media": 4.333,
+        "minutos_receta_prom": 58.3,
+        "preparaciones": 95,
+        "calificaciones": 12,
+        "eventos": 107
+      },
+      {
+        "categoria": "Lunch/Snacks",
+        "desgaste": "Alto",
+        "calificacion_media": 4.917,
+        "minutos_receta_prom": 85.57,
+        "preparaciones": 76,
+        "calificaciones": 12,
+        "eventos": 88
+      },
+      {
+        "categoria": "Lunch/Snacks",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.722,
+        "minutos_receta_prom": 83.82,
+        "preparaciones": 75,
+        "calificaciones": 18,
+        "eventos": 93
+      },
+      {
+        "categoria": "Lunch/Snacks",
+        "desgaste": "Medio",
+        "calificacion_media": 4.333,
+        "minutos_receta_prom": 77.48,
+        "preparaciones": 73,
+        "calificaciones": 12,
+        "eventos": 85
+      },
+      {
+        "categoria": "Meat",
+        "desgaste": "Alto",
+        "calificacion_media": 4.75,
+        "minutos_receta_prom": 359.44,
+        "preparaciones": 28,
+        "calificaciones": 4,
+        "eventos": 32
+      },
+      {
+        "categoria": "Meat",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.5,
+        "minutos_receta_prom": 211.9,
+        "preparaciones": 26,
+        "calificaciones": 4,
+        "eventos": 30
+      },
+      {
+        "categoria": "One Dish Meal",
+        "desgaste": "Alto",
+        "calificacion_media": 4.778,
+        "minutos_receta_prom": 117.51,
+        "preparaciones": 61,
+        "calificaciones": 9,
+        "eventos": 70
+      },
+      {
+        "categoria": "One Dish Meal",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.429,
+        "minutos_receta_prom": 111.9,
+        "preparaciones": 83,
+        "calificaciones": 14,
+        "eventos": 97
+      },
+      {
+        "categoria": "One Dish Meal",
+        "desgaste": "Medio",
+        "calificacion_media": 4.364,
+        "minutos_receta_prom": 118.92,
+        "preparaciones": 73,
+        "calificaciones": 11,
+        "eventos": 84
+      },
+      {
+        "categoria": "Pork",
+        "desgaste": "Medio",
+        "calificacion_media": 4.75,
+        "minutos_receta_prom": 122.71,
+        "preparaciones": 30,
+        "calificaciones": 4,
+        "eventos": 34
+      },
+      {
+        "categoria": "Pork",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.667,
+        "minutos_receta_prom": 117.05,
+        "preparaciones": 36,
+        "calificaciones": 3,
+        "eventos": 39
+      },
+      {
+        "categoria": "Pork",
+        "desgaste": "Alto",
+        "calificacion_media": 4.167,
+        "minutos_receta_prom": 151.74,
+        "preparaciones": 32,
+        "calificaciones": 6,
+        "eventos": 38
+      },
+      {
+        "categoria": "Potato",
+        "desgaste": "Medio",
+        "calificacion_media": 4.2,
+        "minutos_receta_prom": 66.06,
+        "preparaciones": 28,
+        "calificaciones": 5,
+        "eventos": 33
+      },
+      {
+        "categoria": "Quick Breads",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.5,
+        "minutos_receta_prom": 51.38,
+        "preparaciones": 33,
+        "calificaciones": 4,
+        "eventos": 37
+      },
+      {
+        "categoria": "Quick Breads",
+        "desgaste": "Alto",
+        "calificacion_media": null,
+        "minutos_receta_prom": 47.45,
+        "preparaciones": 31,
+        "calificaciones": 0,
+        "eventos": 31
+      },
+      {
+        "categoria": "Sauces",
+        "desgaste": "Bajo",
+        "calificacion_media": 5.0,
+        "minutos_receta_prom": 47.5,
+        "preparaciones": 24,
+        "calificaciones": 6,
+        "eventos": 30
+      },
+      {
+        "categoria": "Vegetable",
+        "desgaste": "Medio",
+        "calificacion_media": 4.875,
+        "minutos_receta_prom": 38.88,
+        "preparaciones": 51,
+        "calificaciones": 8,
+        "eventos": 59
+      },
+      {
+        "categoria": "Vegetable",
+        "desgaste": "Alto",
+        "calificacion_media": 4.667,
+        "minutos_receta_prom": 51.41,
+        "preparaciones": 43,
+        "calificaciones": 3,
+        "eventos": 46
+      },
+      {
+        "categoria": "Vegetable",
+        "desgaste": "Bajo",
+        "calificacion_media": 4.667,
+        "minutos_receta_prom": 158.75,
+        "preparaciones": 42,
+        "calificaciones": 6,
+        "eventos": 48
+      }
+    ],
+    "Q5": [
+      {
+        "anio_mes": "2007-12",
+        "segmento_actividad": "Alta",
+        "usuarios_con_preparacion": 15,
+        "preparaciones": 88,
+        "porciones_totales": "209.0000",
+        "preparaciones_con_proteina": 88,
+        "proteina_promedio_g": 52.55
+      },
+      {
+        "anio_mes": "2007-12",
+        "segmento_actividad": "Baja",
+        "usuarios_con_preparacion": 187,
+        "preparaciones": 1148,
+        "porciones_totales": "2807.0000",
+        "preparaciones_con_proteina": 1148,
+        "proteina_promedio_g": 55.05
+      },
+      {
+        "anio_mes": "2007-12",
+        "segmento_actividad": "Moderada",
+        "usuarios_con_preparacion": 44,
+        "preparaciones": 258,
+        "porciones_totales": "621.0000",
+        "preparaciones_con_proteina": 258,
+        "proteina_promedio_g": 48.93
+      },
+      {
+        "anio_mes": "2007-12",
+        "segmento_actividad": "Sin cobertura",
+        "usuarios_con_preparacion": 21,
+        "preparaciones": 115,
+        "porciones_totales": "264.0000",
+        "preparaciones_con_proteina": 115,
+        "proteina_promedio_g": 56.1
+      },
+      {
+        "anio_mes": "2008-01",
+        "segmento_actividad": "Alta",
+        "usuarios_con_preparacion": 15,
+        "preparaciones": 164,
+        "porciones_totales": "397.0000",
+        "preparaciones_con_proteina": 164,
+        "proteina_promedio_g": 59.92
+      },
+      {
+        "anio_mes": "2008-01",
+        "segmento_actividad": "Baja",
+        "usuarios_con_preparacion": 187,
+        "preparaciones": 2025,
+        "porciones_totales": "4800.0000",
+        "preparaciones_con_proteina": 2025,
+        "proteina_promedio_g": 52.53
+      },
+      {
+        "anio_mes": "2008-01",
+        "segmento_actividad": "Moderada",
+        "usuarios_con_preparacion": 44,
+        "preparaciones": 480,
+        "porciones_totales": "1150.0000",
+        "preparaciones_con_proteina": 480,
+        "proteina_promedio_g": 54.43
+      },
+      {
+        "anio_mes": "2008-01",
+        "segmento_actividad": "Sin cobertura",
+        "usuarios_con_preparacion": 39,
+        "preparaciones": 359,
+        "porciones_totales": "855.0000",
+        "preparaciones_con_proteina": 359,
+        "proteina_promedio_g": 52.47
+      }
+    ],
+    "Q6": [
+      {
+        "fecha_local": "2008-01-04",
+        "hora_local": "20:00:00",
+        "zona_horaria": "America/Los_Angeles",
+        "inicio_utc": "2008-01-04 08:00:00",
+        "corte_utc": "2008-01-05 04:00:00",
+        "mediciones_disponibles": 226,
+        "preparaciones": 4,
+        "preparaciones_con_kcal": 4,
+        "kcal_gasto_registrado": 1295.0,
+        "kcal_consumo_registrado": 2847.8,
+        "diferencia_kcal": 1552.8
+      }
+    ]
+  },
+  "benchmark": [
+    {
+      "formato": "CSV",
+      "repeticiones": 9,
+      "mediana_ms": 11.68,
+      "min_ms": 10.537,
+      "max_ms": 17.104,
+      "bytes_disco": 687483,
+      "filas_resultado": 34,
+      "muestras_ms": [
+        11.68,
+        12.418,
+        11.858,
+        10.806,
+        11.083,
+        17.104,
+        11.755,
+        10.644,
+        10.537
+      ]
+    },
+    {
+      "formato": "Parquet",
+      "repeticiones": 9,
+      "mediana_ms": 10.062,
+      "min_ms": 9.499,
+      "max_ms": 10.272,
+      "bytes_disco": 180638,
+      "filas_resultado": 34,
+      "muestras_ms": [
+        9.576,
+        10.062,
+        10.244,
+        10.241,
+        9.761,
+        9.499,
+        10.046,
+        10.272,
+        10.138
+      ]
+    }
+  ],
+  "plan_parquet": {
+    "columnas_proyectadas": [
+      "calificacion",
+      "kcal_gastadas_24h"
+    ],
+    "filtro_archivos": "(anio_mes = '2008-01')",
+    "archivos_del_plan": "1/2"
+  },
+  "escala": {
+    "filas_usuario_dia": 845.629,
+    "bytes_gz_por_fila": 7.426,
+    "tiempo_por_ventana_s": 3.036,
+    "proyeccion_ventana_full_s": 2751.7,
+    "usuarios_ventana_45min": 266798,
+    "escenarios": [
+      {
+        "escenario": "Piloto",
+        "usuarios": 300,
+        "filas_dia": 253689,
+        "filas_1a": 92596369,
+        "filas_3a": 277789107,
+        "GB_gz_dia": 0.00188,
+        "GB_gz_1a": 0.688,
+        "GB_gz_3a": 2.063
+      },
+      {
+        "escenario": "Todos Food.com",
+        "usuarios": 271907,
+        "filas_dia": 229932428,
+        "filas_1a": 83925336229,
+        "filas_3a": 251776008686,
+        "GB_gz_dia": 1.70759,
+        "GB_gz_1a": 623.271,
+        "GB_gz_3a": 1869.812
+      },
+      {
+        "escenario": "100 × Food.com",
+        "usuarios": 27190700,
+        "filas_dia": 22993242802,
+        "filas_1a": 8392533622868,
+        "filas_3a": 25177600868605,
+        "GB_gz_dia": 170.75908,
+        "GB_gz_1a": 62327.062,
+        "GB_gz_3a": 186981.187
+      }
+    ]
+  },
+  "controles": {
+    "hechos_sha256": "8477565567230975e32c1fa94fb01d82aacbee8bd70a766c5322426760f250b1",
+    "integridad": "OK"
+  },
+  "e3_dataset": {
+    "corte_utc": "2008-01-05 01:15:00",
+    "hora_feed_utc": 2,
+    "minutos_lote": 45,
+    "horas_etiqueta": 48,
+    "fin_etiquetas_exclusivo_utc": "2008-01-12 00:00:00",
+    "variables": [
+      "tiempo_total_min",
+      "kcal_porcion",
+      "proteina_porcion_g",
+      "calificacion_media_previa",
+      "resenas_previas",
+      "pasos_24h",
+      "kcal_gastadas_24h",
+      "pulso_medio_24h",
+      "observaciones_24h",
+      "gasto_x_kcal",
+      "pasos_x_proteina",
+      "pasos_x_tiempo"
+    ],
+    "filas_por_conjunto": [
+      {
+        "conjunto": "entrenamiento",
+        "filas": 286,
+        "usuarios": 94,
+        "sin_telemetria": 16,
+        "sin_historial": 10,
+        "primera_utc": "2007-12-27 01:15:00",
+        "ultima_utc": "2008-01-02 01:15:00",
+        "ultima_etiqueta_utc": "2008-01-04 21:08:09"
+      },
+      {
+        "conjunto": "evaluacion",
+        "filas": 228,
+        "usuarios": 79,
+        "sin_telemetria": 4,
+        "sin_historial": 11,
+        "primera_utc": "2008-01-05 01:15:00",
+        "ultima_utc": "2008-01-09 01:15:00",
+        "ultima_etiqueta_utc": "2008-01-11 20:18:14"
+      }
+    ],
+    "seleccion": [
+      {
+        "motivo": "Elegible",
+        "preparaciones": 514,
+        "con_resena": 514
+      },
+      {
+        "motivo": "Receta aún no disponible",
+        "preparaciones": 1281,
+        "con_resena": 0
+      },
+      {
+        "motivo": "Seguimiento incompleto al entrenar",
+        "preparaciones": 514,
+        "con_resena": 81
+      },
+      {
+        "motivo": "Sin día de calentamiento completo",
+        "preparaciones": 60,
+        "con_resena": 5
+      },
+      {
+        "motivo": "Sin reseña válida en 48 h",
+        "preparaciones": 2248,
+        "con_resena": 0
+      },
+      {
+        "motivo": "Sin vínculo al corte",
+        "preparaciones": 20,
+        "con_resena": 1
+      }
+    ],
+    "controles": {
+      "comidas_repetidas": 0,
+      "resenas_reutilizadas": 0,
+      "fuera_de_corte": 0,
+      "etiqueta_invalida": 0
+    }
+  },
+  "demora_resenas": {
+    "preparaciones_con_resena": 514,
+    "mediana_horas": 29.03,
+    "mas_de_24_horas": 325
+  },
+  "e3_evaluacion": {
+    "media_entrenamiento": 4.527972,
+    "mediana_entrenamiento": 5.0,
+    "resultados": [
+      {
+        "modelo": "Media de entrenamiento",
+        "mae": 0.617409,
+        "rmse": 0.741957
+      },
+      {
+        "modelo": "Mediana de entrenamiento",
+        "mae": 0.526316,
+        "rmse": 0.908054
+      },
+      {
+        "modelo": "Ridge sin reloj",
+        "mae": 0.580165,
+        "rmse": 0.704566
+      },
+      {
+        "modelo": "Ridge con reloj, aditivo",
+        "mae": 0.579962,
+        "rmse": 0.7095
+      },
+      {
+        "modelo": "Ridge con interacciones",
+        "mae": 0.582896,
+        "rmse": 0.711526
+      }
+    ],
+    "mae_por_grupo": [
+      {
+        "grupo": "Con telemetría",
+        "filas": 224,
+        "media": 0.620005,
+        "mediana": 0.535714,
+        "ridge_contexto": 0.57991,
+        "ridge_aditivo": 0.58243,
+        "ridge_interacciones": 0.585881
+      },
+      {
+        "grupo": "Sin telemetría",
+        "filas": 4,
+        "media": 0.472028,
+        "mediana": 0.0,
+        "ridge_contexto": 0.594462,
+        "ridge_aditivo": 0.441751,
+        "ridge_interacciones": 0.415783
+      },
+      {
+        "grupo": "FitBand 2",
+        "filas": 96,
+        "media": 0.673587,
+        "mediana": 0.614583,
+        "ridge_contexto": 0.613534,
+        "ridge_aditivo": 0.610017,
+        "ridge_interacciones": 0.609601
+      },
+      {
+        "grupo": "Pulso S",
+        "filas": 132,
+        "media": 0.576552,
+        "mediana": 0.462121,
+        "ridge_contexto": 0.555897,
+        "ridge_aditivo": 0.558104,
+        "ridge_interacciones": 0.563475
+      }
+    ],
+    "orden": [
+      {
+        "modelo": "Ridge sin reloj",
+        "pasos_p25": 2333,
+        "pasos_p75": 7221,
+        "recetas": 280,
+        "pares": 39060,
+        "inversiones_estrictas": 0
+      },
+      {
+        "modelo": "Ridge con reloj, aditivo",
+        "pasos_p25": 2333,
+        "pasos_p75": 7221,
+        "recetas": 280,
+        "pares": 39060,
+        "inversiones_estrictas": 0
+      },
+      {
+        "modelo": "Ridge con interacciones",
+        "pasos_p25": 2333,
+        "pasos_p75": 7221,
+        "recetas": 280,
+        "pares": 39060,
+        "inversiones_estrictas": 4334
+      }
+    ],
+    "estrellas_evaluacion": {
+      "1": 1,
+      "2": 3,
+      "3": 19,
+      "4": 69,
+      "5": 136
+    },
+    "usuarios_evaluacion_nuevos": 47,
+    "versiones": {
+      "corte_utc": "2008-01-05 01:15:00",
+      "muestra": {
+        "inicio_utc": "2007-12-27",
+        "fin_exclusivo_utc": "2008-01-10",
+        "calentamiento_utc": "2007-12-26",
+        "fin_recepcion_exclusivo_utc": "2008-01-17",
+        "archivos_mediciones": 528,
+        "bytes_mediciones_gz": 41448359,
+        "dias_recepcion": 22,
+        "usuarios_foodcom": 271907,
+        "usuarios_wearable": 300
+      },
+      "definicion": {
+        "corte_utc": "2008-01-05 01:15:00",
+        "hora_feed_utc": 2,
+        "minutos_lote": 45,
+        "horas_etiqueta": 48,
+        "fin_etiquetas_exclusivo_utc": "2008-01-12 00:00:00",
+        "variables": [
+          "tiempo_total_min",
+          "kcal_porcion",
+          "proteina_porcion_g",
+          "calificacion_media_previa",
+          "resenas_previas",
+          "pasos_24h",
+          "kcal_gastadas_24h",
+          "pulso_medio_24h",
+          "observaciones_24h",
+          "gasto_x_kcal",
+          "pasos_x_proteina",
+          "pasos_x_tiempo"
+        ],
+        "filas_por_conjunto": [
+          {
+            "conjunto": "entrenamiento",
+            "filas": 286,
+            "usuarios": 94,
+            "sin_telemetria": 16,
+            "sin_historial": 10,
+            "primera_utc": "2007-12-27 01:15:00",
+            "ultima_utc": "2008-01-02 01:15:00",
+            "ultima_etiqueta_utc": "2008-01-04 21:08:09"
+          },
+          {
+            "conjunto": "evaluacion",
+            "filas": 228,
+            "usuarios": 79,
+            "sin_telemetria": 4,
+            "sin_historial": 11,
+            "primera_utc": "2008-01-05 01:15:00",
+            "ultima_utc": "2008-01-09 01:15:00",
+            "ultima_etiqueta_utc": "2008-01-11 20:18:14"
+          }
+        ],
+        "seleccion": [
+          {
+            "motivo": "Elegible",
+            "preparaciones": 514,
+            "con_resena": 514
+          },
+          {
+            "motivo": "Receta aún no disponible",
+            "preparaciones": 1281,
+            "con_resena": 0
+          },
+          {
+            "motivo": "Seguimiento incompleto al entrenar",
+            "preparaciones": 514,
+            "con_resena": 81
+          },
+          {
+            "motivo": "Sin día de calentamiento completo",
+            "preparaciones": 60,
+            "con_resena": 5
+          },
+          {
+            "motivo": "Sin reseña válida en 48 h",
+            "preparaciones": 2248,
+            "con_resena": 0
+          },
+          {
+            "motivo": "Sin vínculo al corte",
+            "preparaciones": 20,
+            "con_resena": 1
+          }
+        ],
+        "controles": {
+          "comidas_repetidas": 0,
+          "resenas_reutilizadas": 0,
+          "fuera_de_corte": 0,
+          "etiqueta_invalida": 0
+        }
+      },
+      "dataset_logico_sha256": "17e1a40aff8c39b5b4c288d10dc843baa62d109d863382b0171e8da9e06e28d0",
+      "entradas_sha256": "0112a99033ace897a2b5091b7edf29560b351e0057886edba92832df37f21a4f",
+      "codigo_sha256": "6ad5ee5dbef3f53fe076c3a8e5faf735a22adfada38938602809de2437069db6",
+      "parquet_sha256": "fdbc6d248fe70cd9cb71c8088a6a5afd21184f12a7e26c98163b62005c13fba6",
+      "entorno": {
+        "python": "3.12.16",
+        "duckdb": "1.5.6",
+        "numpy": "2.5.5",
+        "scikit_learn": "1.10.0",
+        "joblib": "1.6.0"
+      },
+      "ridge": {
+        "alpha": 10.0,
+        "solver": "svd",
+        "prediccion_min": 1,
+        "prediccion_max": 5
+      },
+      "dataset_id": "rating-17e1a40aff8c39b5",
+      "modelos": {
+        "media": {
+          "valor": 4.527972027972028,
+          "modelo_id": "media-4a41fca1ec6112cf"
+        },
+        "mediana": {
+          "valor": 5.0,
+          "modelo_id": "mediana-64738b936e2838a0"
+        },
+        "ridge_contexto": {
+          "variables": [
+            "tiempo_total_min",
+            "kcal_porcion",
+            "proteina_porcion_g",
+            "calificacion_media_previa",
+            "resenas_previas"
+          ],
+          "archivo": "ridge_contexto.joblib",
+          "artefacto_sha256": "7e7918b9163e3df677bf7171a11447e8e32dd812e0657a7247a1d3ff9e70ef14",
+          "modelo_id": "ridge_contexto-12ce142e41ce5a06"
+        },
+        "ridge_aditivo": {
+          "variables": [
+            "tiempo_total_min",
+            "kcal_porcion",
+            "proteina_porcion_g",
+            "calificacion_media_previa",
+            "resenas_previas",
+            "pasos_24h",
+            "kcal_gastadas_24h",
+            "pulso_medio_24h",
+            "observaciones_24h"
+          ],
+          "archivo": "ridge_aditivo.joblib",
+          "artefacto_sha256": "b2f4485c5173821d4b0798b19ca131c6977b012e6de94591f0a66e494568f54a",
+          "modelo_id": "ridge_aditivo-936f55a93022a2d0"
+        },
+        "ridge_interacciones": {
+          "variables": [
+            "tiempo_total_min",
+            "kcal_porcion",
+            "proteina_porcion_g",
+            "calificacion_media_previa",
+            "resenas_previas",
+            "pasos_24h",
+            "kcal_gastadas_24h",
+            "pulso_medio_24h",
+            "observaciones_24h",
+            "gasto_x_kcal",
+            "pasos_x_proteina",
+            "pasos_x_tiempo"
+          ],
+          "archivo": "ridge_interacciones.joblib",
+          "artefacto_sha256": "e6d57c81d52cc5dbb844f250da62e092d29d428e34a294f7d717abcc9e4685d2",
+          "modelo_id": "ridge_interacciones-a1dc3884b86e1dac"
+        }
+      }
+    }
+  }
+}

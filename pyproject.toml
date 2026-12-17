@@ -6,4 +6,5 @@ dependencies = [
     "duckdb>=1.4,<2",
     "ipykernel>=6,<8",
     "nbconvert>=7,<8",
+    "scikit-learn>=1.6,<2",
 ]

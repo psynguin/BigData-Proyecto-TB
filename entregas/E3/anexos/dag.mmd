@@ -1,0 +1,22 @@
+flowchart TD
+    A["Inventario de entradas y ventana UTC"] --> B["Bronze · Food.com y wearable"]
+    B --> C["Silver · catálogo, dispositivos y usuarios"]
+    C --> D["Silver · interpretar y deduplicar mediciones"]
+    C --> E["Silver · limpiar comidas, reseñas y sesiones"]
+    D --> F["Gold · dimensiones y hechos por evento"]
+    E --> F
+    F --> G["Q4, Q5, Q6 y comparación de formatos"]
+    G --> H["Controles de integridad de los hechos y las consultas"]
+    H --> I["Asignar preparaciones al último feed publicado"]
+    E --> J["Asignar reseñas en 48 h y comprobar seguimiento"]
+    B --> J
+    I --> K["Seleccionar filas elegibles por corte y etiqueta"]
+    J --> K
+    K --> L["Recalcular historial y ventana de 24 h al corte"]
+    D --> L
+    L --> M["Gold · tabla de modelamiento y controles temporales"]
+    M --> T["Medir la demora entre preparación y reseña"]
+    T --> N["Ajustar media, mediana y tres Ridge en entrenamiento"]
+    N --> O["Evaluar, comprobar el orden y registrar versiones"]
+    O --> P["Guardar métricas y reemplazar actual.json"]
+    P --> Q["Lote disponible para consulta"]

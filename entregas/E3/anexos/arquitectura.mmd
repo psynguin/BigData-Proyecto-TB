@@ -1,0 +1,47 @@
+flowchart TB
+    subgraph Fuentes
+        A["Food.com · catálogo y reseñas"]
+        B["App · comidas, reseñas, vínculos y exposiciones"]
+        C["Reloj · mediciones y sesiones"]
+    end
+    subgraph Ingesta
+        D["Python · carga histórica"]
+        E["FastAPI · transacciones HTTPS"]
+        F["FastAPI · sincronizaciones HTTPS"]
+    end
+    subgraph Almacenamiento
+        G["PostgreSQL privado · operación"]
+        H["Lightsail Object Storage · Bronze privado"]
+        I["Parquet versionado · Silver y Gold"]
+    end
+    subgraph Procesamiento
+        J["Python · cambios por fecha e ID"]
+        K["systemd · DuckDB · corte 01:15 UTC"]
+    end
+    subgraph ML["DS y ML"]
+        L["Jupyter y scikit-learn · ajuste y validación temporal"]
+        M["Object Storage · modelo aprobado y manifiesto"]
+        N["Puntuación diaria · hasta 100 recetas por usuario"]
+    end
+    subgraph Consumo
+        O["PostgreSQL · top-K y lote activo a las 02:00 UTC"]
+        P["FastAPI · feed e impresión visible"]
+    end
+    subgraph Gobierno["Operación y gobierno"]
+        Q["Accesos por función, cifrado y retención"]
+        R["journald, controles, métricas y alertas"]
+    end
+    A --> D --> H
+    B --> E --> G --> J --> H
+    C --> F --> H
+    H --> K --> I
+    I --> L --> M --> N
+    I --> N --> O --> P
+    P -. exposición .-> E
+    Q -. permisos .-> G
+    Q -. permisos .-> H
+    Q -. permisos .-> I
+    Q -. permisos .-> M
+    R -. integridad .-> K
+    R -. desempeño .-> N
+    R -. latencia .-> P

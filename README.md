@@ -1,45 +1,39 @@
-# Proyecto INF3862 — Tom Baladrón
+# INF3862 · Entrega 3
 
-## Plataforma de Datos para Recetas y Wearables
+**Tom Baladrón**
 
-### INF3862 — Plataformas Big Data para Data Science · Magíster en Inteligencia Artificial
+El objetivo es ordenar recetas según las preferencias y la actividad del usuario. El experimento estima la calificación de las recetas preparadas y reseñadas. La prueba de orden compara cómo cambia una misma lista de recetas entre dos perfiles de actividad.
 
-Repositorio oficial para el proyecto de diseño, ingesta y analítica de datos sobre Food.com y dispositivos inteligentes de actividad física.
+- [Informe final](entregas/E3/informe.pdf)
+- [Notebook de E2 ampliado en E3](entregas/E3/src/E2_E3.ipynb)
+- [Arquitectura, DAG y métricas](entregas/E3/anexos/README.md)
+- [Fuentes, muestra y cortes](datos/README.md)
+- [Registro de decisiones y evolución de E1 a E3](decisiones.md)
 
----
+## Reproducir el trabajo
 
-## 1. Caso de Uso
+El notebook retoma la ingesta y las consultas de E2 para evaluar el recomendador planteado en E1. Con las mediciones de Silver y las preparaciones de Gold, calcula las variables disponibles al cierre del lote nocturno. Después compara la media, la mediana y tres variantes de Ridge. Los módulos necesarios están en `entregas/E3/src/`.
 
-**Recomendador y Scoring de Recetas basado en Telemetría y Hábitos de Consumo**
-
-Arquitectura híbrida (PostgreSQL OLTP + Lakehouse analítico Delta/Parquet) orientada a predecir la satisfacción y adopción de recetas culinarias según la telemetría continua de actividad física (pasos, calorías quemadas, ritmo cardíaco) y el historial de consumo de usuarios activos.
-
----
-
-## 2. Entregables
-
-* **Entrega 1 (E1) · Diseño de Datos:**
-  * [Informe Oficial en PDF](entregas/E1/informe.pdf).
-  * [Informe en Markdown](entregas/E1/informe.md) (Versión navegable con código y esquemas integrados).
-  * [Directorio de Anexos y Mindmaps](entregas/E1/anexos/) (Contiene los diagramas `.mmd` y documento de anexos).
-* **Entrega 2 (E2) · Ingesta, transformación y procesamiento:**
-  * [Informe en PDF](entregas/E2/informe.pdf).
-  * [Notebook ejecutado](entregas/E2/src/E2.ipynb).
-  * [DAG y métricas de referencia](entregas/E2/anexos/README.md).
-* **Registro de Decisiones Arquitectónicas:**
-  * [decisiones.md](decisiones.md)
-* **Datos del Proyecto:**
-  * [datos/README.md](datos/README.md)
-
----
-
-## 3. Preparación del entorno y ejecución de E2
-
-Desde la raíz del proyecto, prepara el entorno con Python 3.12 y `uv`. El [README de datos](datos/README.md) indica cómo descargar los extractos de Canvas, dónde ubicarlos y qué fechas usa el notebook.
+1. Obtén los extractos de Canvas y ubícalos siguiendo la [guía de datos](datos/README.md).
+2. Con Python 3.12 y `uv`, ejecuta estos comandos desde la carpeta que contiene este README y `uv.lock`.
 
 ```powershell
 uv sync --locked
-uv run --locked python -m nbconvert --to notebook --execute --output E2_ejecutado --output-dir entregas/E2/resultados entregas/E2/src/E2.ipynb --ExecutePreprocessor.timeout=300 --ExecutePreprocessor.kernel_name=python3
+uv run --locked python -m nbconvert --to notebook --execute --output E3_ejecutado --output-dir entregas/E3/resultados entregas/E3/src/E2_E3.ipynb --ExecutePreprocessor.timeout=300 --ExecutePreprocessor.kernel_name=python3
 ```
 
-La ejecución guarda el notebook generado y los resultados locales en `entregas/E2/resultados/`. El notebook entregado conserva las salidas de referencia del informe. También puedes abrirlo en un editor, elegir el kernel de `.venv` y ejecutar todas las celdas.
+Para una ejecución interactiva, usa el kernel del entorno creado por `uv`, reinícialo y ejecuta todas las celdas en orden. El notebook admite iniciar el kernel en la raíz del proyecto, en `entregas/E3/` o en `entregas/E3/src/`.
+
+## Revisar la ejecución
+
+El comando guarda una copia ejecutada en `entregas/E3/resultados/E3_ejecutado.ipynb`. El campo `snapshot` de `entregas/E3/resultados/actual.json` indica la carpeta del último lote validado. Dentro del lote se generan los siguientes archivos.
+
+| Archivo o carpeta | Contenido |
+|---|---|
+| `gold/modelamiento_calificaciones.parquet` | Una fila por preparación con etiqueta válida, corte, fechas de auditoría y 12 variables. |
+| `modelo/predicciones_evaluacion.parquet` | Predicciones sobre las mismas filas futuras, con los identificadores de las cinco alternativas. |
+| `modelo/manifest.json` y `modelo/entradas_con_sha256.json` | Parámetros, variables por modelo, versiones, archivos de entrada y huellas. |
+| `modelo/ridge_*.joblib` | Tres modelos con su imputación y escalado ajustados. Se aplica el límite de 1 a 5 al predecir. |
+| `metricas.json` | Selección de preparaciones, demora de las reseñas, controles temporales, resultados por grupo y prueba de orden. |
+
+Compara la huella lógica de las filas y las métricas con el [anexo de referencia](entregas/E3/anexos/metricas.json). El tiempo de ejecución depende del equipo. Los datos originales y los lotes locales se excluyen mediante `.gitignore`. El despliegue y el experimento de exposición descritos en el informe son propuestas para el piloto.
